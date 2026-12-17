@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Tasks · TaskFlow</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="is-loading" data-page="tasks">
+<div class="page-loader" aria-label="Loading"><div class="spinner spinner-lg"></div></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+  <div class="sidebar-overlay"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-btn" type="button" aria-label="Open menu"></button>
+      <div>
+        <h1>My Tasks</h1>
+        <p class="subtitle">Create, search and manage your tasks</p>
+      </div>
+      <div class="topbar-actions"><button class="btn btn-primary" id="new-task-btn" type="button" data-icon="plus"><span class="btn-label">New task</span></button></div>
+    </header>
+    <main class="content" id="content">
+      <section class="card toolbar" aria-label="Filters">
+        <label class="search input-icon"><span class="sr-only">Search tasks</span><span data-icon="search" data-icon-size="17"></span>
+          <input class="input" type="search" id="f-search" placeholder="Search title or description…" maxlength="100" autocomplete="off"></label>
+        <label><span class="sr-only">Status</span><select class="select" id="f-status">
+          <option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select></label>
+        <label><span class="sr-only">Priority</span><select class="select" id="f-priority">
+          <option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+        <label><span class="sr-only">Due date</span><select class="select" id="f-due">
+          <option value="">Any due date</option><option value="overdue">Overdue</option><option value="today">Due today</option><option value="week">Next 7 days</option><option value="none">No due date</option></select></label>
+        <label><span class="sr-only">Sort by</span><select class="select" id="f-sort">
+          <option value="created_at:desc">Newest first</option><option value="created_at:asc">Oldest first</option>
+          <option value="due_date:asc">Due date (soonest)</option><option value="due_date:desc">Due date (latest)</option>
+          <option value="priority:asc">Priority (high → low)</option><option value="priority:desc">Priority (low → high)</option>
+          <option value="title:asc">Title (A → Z)</option><option value="updated_at:desc">Recently updated</option></select></label>
+      </section>
+      <div class="chips" id="chips" hidden></div>
+      <div class="result-meta"><span id="result-count" aria-live="polite"></span></div>
+      <section class="card" id="list-card"></section>
+    </main>
+  </div>
+</div>
+<script src="/js/ui.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/layout.js"></script>
+<script src="/js/taskmodal.js"></script>
+<script src="/js/tasks.js"></script>
+</body>
+</html>

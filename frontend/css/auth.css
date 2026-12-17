@@ -1,0 +1,204 @@
+/* Login & registration pages: brand panel on the left, form on the right. */
+
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.auth-brand {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 56px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.14), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(236, 72, 153, 0.35), transparent 45%),
+    linear-gradient(150deg, #4c1d95 0%, #6d28d9 50%, #7c3aed 100%);
+}
+.auth-brand .brand {
+  color: #fff;
+  padding: 0;
+}
+.auth-brand .brand-mark rect {
+  fill: rgba(255, 255, 255, 0.18);
+}
+.auth-hero h2 {
+  font-size: 38px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  max-width: 460px;
+}
+.auth-hero p {
+  margin-top: 14px;
+  max-width: 420px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.auth-features {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0;
+  display: grid;
+  gap: 14px;
+}
+.auth-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.92);
+}
+.auth-features .tick {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Small dashboard preview drawn in HTML/CSS */
+.auth-preview {
+  margin-top: 36px;
+  max-width: 440px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+}
+.auth-preview .stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.auth-preview .stat {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.auth-preview .stat b {
+  display: block;
+  font-size: 20px;
+}
+.auth-preview .stat span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.auth-preview .bar {
+  margin-top: 12px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.auth-preview .bar i {
+  display: block;
+  width: 64%;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+}
+.auth-foot {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.auth-panel {
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+  background: var(--surface);
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+.auth-card .brand {
+  display: none;
+}
+.auth-card h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.auth-card .lead {
+  margin: 8px 0 28px;
+  color: var(--muted);
+}
+.auth-card .btn-primary {
+  height: 44px;
+  margin-top: 6px;
+}
+.auth-switch {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.auth-switch a {
+  font-weight: 600;
+}
+.demo-hint {
+  margin-top: 26px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  font-size: 13px;
+  color: var(--muted);
+}
+.demo-hint code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+/* password strength meter */
+.strength {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 2px;
+}
+.strength i {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  transition: background 0.2s;
+}
+.strength[data-score='1'] i:nth-child(-n + 1) {
+  background: var(--danger);
+}
+.strength[data-score='2'] i:nth-child(-n + 2) {
+  background: var(--warning);
+}
+.strength[data-score='3'] i:nth-child(-n + 3) {
+  background: #10b981;
+}
+.strength[data-score='4'] i {
+  background: var(--success);
+}
+
+.theme-corner {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+}
+
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+  .auth-brand {
+    display: none;
+  }
+  .auth-card .brand {
+    display: flex;
+    padding: 0 0 28px;
+  }
+}

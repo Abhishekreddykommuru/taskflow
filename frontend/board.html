@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Board · TaskFlow</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="is-loading" data-page="board">
+<div class="page-loader" aria-label="Loading"><div class="spinner spinner-lg"></div></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+  <div class="sidebar-overlay"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-btn" type="button" aria-label="Open menu"></button>
+      <div>
+        <h1>Task Board</h1>
+        <p class="subtitle">Drag cards between columns to change their status</p>
+      </div>
+      <div class="topbar-actions"><button class="btn btn-primary" id="new-task-btn" type="button" data-icon="plus"><span class="btn-label">New task</span></button></div>
+    </header>
+    <main class="content" id="content">
+      <section class="board" id="board" aria-label="Task board"></section>
+    </main>
+  </div>
+</div>
+<script src="/js/ui.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/layout.js"></script>
+<script src="/js/taskmodal.js"></script>
+<script src="/js/board.js"></script>
+</body>
+</html>

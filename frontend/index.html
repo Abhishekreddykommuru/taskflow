@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · TaskFlow</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="is-loading" data-page="dashboard">
+<div class="page-loader" aria-label="Loading"><div class="spinner spinner-lg"></div></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+  <div class="sidebar-overlay"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-btn" type="button" aria-label="Open menu"></button>
+      <div>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Your productivity at a glance</p>
+      </div>
+      <div class="topbar-actions"><button class="btn btn-primary" id="new-task-btn" type="button" data-icon="plus"><span class="btn-label">New task</span></button></div>
+    </header>
+    <main class="content" id="content">
+      <section class="greeting">
+        <div>
+          <h2 id="greeting-title">Hello</h2>
+          <p id="greeting-text">Here is how your tasks are going.</p>
+        </div>
+      </section>
+
+      <section class="stats-grid" id="stats" aria-label="Task statistics"></section>
+
+      <section class="dash-grid">
+        <article class="card span-4">
+          <div class="card-header"><div><h3 class="card-title">Completion</h3><p class="card-sub">Share of all tasks completed</p></div></div>
+          <div class="card-body" id="completion"></div>
+        </article>
+        <article class="card span-4">
+          <div class="card-header"><div><h3 class="card-title">By priority</h3><p class="card-sub">Completed / total per priority</p></div></div>
+          <div class="card-body" id="priority"></div>
+        </article>
+        <article class="card span-4">
+          <div class="card-header"><div><h3 class="card-title">Last 7 days</h3><p class="card-sub">Tasks completed per day</p></div></div>
+          <div class="card-body" id="week"></div>
+        </article>
+        <article class="card span-7">
+          <div class="card-header"><div><h3 class="card-title">Recent activity</h3><p class="card-sub">Most recently updated tasks</p></div><a href="/tasks" class="btn btn-ghost btn-sm">View all</a></div>
+          <div class="card-body" id="recent"></div>
+        </article>
+        <article class="card span-5">
+          <div class="card-header"><div><h3 class="card-title">Upcoming deadlines</h3><p class="card-sub">Open tasks, nearest due date first</p></div><a href="/tasks?sort=due_date&amp;order=asc" class="btn btn-ghost btn-sm">See all</a></div>
+          <div class="card-body" id="upcoming"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="/js/ui.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/layout.js"></script>
+<script src="/js/taskmodal.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

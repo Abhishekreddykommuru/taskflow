@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Log in to TaskFlow, your personal task manager.">
+  <title>Log in · TaskFlow</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body data-page="login">
+<main class="auth">
+  <section class="auth-brand" aria-hidden="true">
+    <a class="brand" href="/login"><svg class="brand-mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#6D28D9"/><path d="M9 16.5l4.2 4.2L23 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TaskFlow</span></a>
+    <div class="auth-hero">
+      <h2>Plan the day. Hit every deadline.</h2>
+      <p>Organise tasks by priority and due date, move them across a board, and watch your progress on a live dashboard.</p>
+      <ul class="auth-features">
+        <li><span class="tick" data-icon="check" data-icon-size="16"></span>Priorities, statuses and deadlines</li>
+        <li><span class="tick" data-icon="board" data-icon-size="16"></span>Drag-and-drop task board</li>
+        <li><span class="tick" data-icon="trend" data-icon-size="16"></span>Productivity stats straight from the database</li>
+      </ul>
+      <div class="auth-preview">
+        <div class="stats">
+          <div class="stat"><b>24</b><span>Total</span></div>
+          <div class="stat"><b>14</b><span>Completed</span></div>
+          <div class="stat"><b>2</b><span>Overdue</span></div>
+        </div>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+    <p class="auth-foot">HTML · CSS · JavaScript · Node.js · Express · MySQL</p>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <a class="brand" href="/login"><img class="brand-mark" src="/assets/logo.svg" alt=""><span>TaskFlow</span></a>
+      <h1>Welcome back</h1>
+      <p class="lead">Log in to continue to your dashboard.</p>
+
+      <div class="alert" id="form-alert" role="alert" hidden></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <div class="field-error" data-error-for="email"></div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input class="input" type="password" id="password" name="password" autocomplete="current-password" placeholder="Your password" required>
+            <button type="button" class="icon-btn" data-toggle-password aria-label="Show password"></button>
+          </div>
+          <div class="field-error" data-error-for="password"></div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Log in</button>
+      </form>
+
+      <p class="auth-switch">New to TaskFlow? <a href="/register">Create an account</a></p>
+      <p class="demo-hint">Demo account: <code>demo@taskflow.dev</code> / <code>Demo@1234</code> (run <code>npm run seed</code>)</p>
+    </div>
+  </section>
+</main>
+<script src="/js/ui.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

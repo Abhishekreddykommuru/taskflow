@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile & settings · TaskFlow</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="is-loading" data-page="profile">
+<div class="page-loader" aria-label="Loading"><div class="spinner spinner-lg"></div></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+  <div class="sidebar-overlay"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-btn" type="button" aria-label="Open menu"></button>
+      <div>
+        <h1>Profile & settings</h1>
+        <p class="subtitle">Manage your account</p>
+      </div>
+      <div class="topbar-actions"></div>
+    </header>
+    <main class="content" id="content">
+      <section class="profile-grid">
+        <article class="card profile-card" id="profile-card"></article>
+        <div class="settings-stack">
+          <article class="card">
+            <div class="card-header"><div><h3 class="card-title">Personal information</h3><p class="card-sub">Update your name and email address</p></div></div>
+            <form class="card-body" id="profile-form" novalidate>
+              <div class="row-2">
+                <div class="field"><label for="p-name">Full name</label><input class="input" id="p-name" name="name" maxlength="100" autocomplete="name"><div class="field-error" data-error-for="name"></div></div>
+                <div class="field"><label for="p-email">Email</label><input class="input" type="email" id="p-email" name="email" maxlength="150" autocomplete="email"><div class="field-error" data-error-for="email"></div></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Save changes</button></div>
+            </form>
+          </article>
+          <article class="card">
+            <div class="card-header"><div><h3 class="card-title">Change password</h3><p class="card-sub">Use at least 8 characters with letters and numbers</p></div></div>
+            <form class="card-body" id="password-form" novalidate>
+              <div class="field"><label for="pw-current">Current password</label><input class="input" type="password" id="pw-current" name="currentPassword" autocomplete="current-password"><div class="field-error" data-error-for="currentPassword"></div></div>
+              <div class="row-2">
+                <div class="field"><label for="pw-new">New password</label><input class="input" type="password" id="pw-new" name="newPassword" maxlength="72" autocomplete="new-password"><div class="field-error" data-error-for="newPassword"></div></div>
+                <div class="field"><label for="pw-confirm">Confirm new password</label><input class="input" type="password" id="pw-confirm" name="confirmPassword" autocomplete="new-password"><div class="field-error" data-error-for="confirmPassword"></div></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Update password</button></div>
+            </form>
+          </article>
+          <article class="card">
+            <div class="card-body setting-row">
+              <div><h3 class="card-title">Appearance</h3><p>Choose a light or dark interface</p></div>
+              <div class="theme-switch" id="theme-switch" role="group" aria-label="Theme">
+                <button type="button" data-theme-value="light" data-icon="sun" data-icon-size="15">Light</button>
+                <button type="button" data-theme-value="dark" data-icon="moon" data-icon-size="15">Dark</button>
+              </div>
+            </div>
+          </article>
+          <article class="card danger-zone">
+            <div class="card-body setting-row">
+              <div><h3 class="card-title">Delete account</h3><p>Permanently delete your account and all of your tasks.</p></div>
+              <button class="btn btn-danger-outline" id="delete-account-btn" type="button">Delete account</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="/js/ui.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/layout.js"></script>
+<script src="/js/taskmodal.js"></script>
+<script src="/js/profile.js"></script>
+</body>
+</html>
